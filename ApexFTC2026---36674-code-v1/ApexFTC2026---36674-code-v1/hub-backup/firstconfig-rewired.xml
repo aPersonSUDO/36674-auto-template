@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<!--
+  Robot configuration after the 2026-10-11 rewire.
+
+  Complete: all eight motors and servos, plus the Pinpoint on I2C bus 1 (confirmed from the port
+  label on the Hub) and the built-in IMU on bus 0.
+
+  Device NAMES are unchanged from before the rewire, which is why no Java code had to change -
+  hardwareMap looks devices up by name, never by port.
+-->
+<Robot type="FirstInspires-FTC">
+    <LynxUsbDevice name="Control Hub Portal" serialNumber="(embedded)" parentModuleAddress="173">
+
+        <!-- Expansion Hub: LEFT side of the drivetrain, plus the intake -->
+        <LynxModule name="Expansion Hub 2" port="2">
+            <goBILDA5202SeriesMotor  name="leftfront"  port="1" />
+            <goBILDA5202SeriesMotor  name="intakemain" port="2" />
+            <goBILDA5202SeriesMotor  name="leftback"   port="3" />
+            <ContinuousRotationServo name="leftintake" port="5" />
+        </LynxModule>
+
+        <!-- Control Hub: RIGHT side of the drivetrain, the shooter, and odometry -->
+        <LynxModule name="Control Hub" port="173">
+            <goBILDA5202SeriesMotor  name="rightback"   port="0" />
+            <goBILDA5202SeriesMotor  name="rightfront"  port="1" />
+            <goBILDA5202SeriesMotor  name="flywheel"    port="3" />
+            <ContinuousRotationServo name="rightintake" port="1" />
+
+            <!-- Built-in IMU on bus 0. This is exactly why the Pinpoint cannot go on bus 0. -->
+            <ControlHubImuBHI260AP name="imu" port="0" bus="0" />
+
+            <!-- Confirmed on bus 1 by looking at the port label. -->
+            <goBILDAPinpoint name="odomcomp" port="0" bus="1" />
+        </LynxModule>
+
+    </LynxUsbDevice>
+</Robot>
